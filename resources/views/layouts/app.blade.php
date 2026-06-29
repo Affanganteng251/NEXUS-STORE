@@ -281,6 +281,7 @@
                 @if(auth()->user()->role === 'admin')
                     <a href="{{ route('admin.dashboard') }}" class="btn-nav" style="border-color:#ffa500;color:#ffa500;">⚙️ Admin</a>
                 @endif
+                <a href="{{ route('profile') }}" class="btn-nav" style="border-color:#4a9eff;color:#4a9eff;">👤 Profil</a>
                 <form method="POST" action="{{ route('logout') }}" class="mb-0">
                     @csrf
                     <button type="submit" class="btn-nav" style="border-color:#ff4444;color:#ff4444;">Keluar</button>
@@ -312,6 +313,9 @@
                 <span class="icon">📋</span> Cek Transaksi
             </a>
             @endauth
+            <a href="{{ route('winrate.calculator') }}" class="nav-menu-item {{ request()->routeIs('winrate.calculator') ? 'active' : '' }}">
+                <span class="icon">🏆</span> Kalkulator Win Rate
+            </a>
         </div>
 
         <div class="flex-grow-1"></div>
