@@ -9,11 +9,16 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'game', 'diamond_amount', 'price', 'image', 'is_active'
+        'name', 'game', 'game_id', 'diamond_amount', 'price', 'image', 'is_active'
     ];
 
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function gameRelation()
+    {
+        return $this->belongsTo(Game::class, 'game_id');
     }
 }

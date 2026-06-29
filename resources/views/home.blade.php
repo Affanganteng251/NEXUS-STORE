@@ -2,35 +2,6 @@
 
 @section('content')
 
-@php
-$gameImages = [
-    'Mobile Legends' => '/images/ml.jpg',
-    'Free Fire'      => '/images/ff.png',
-    'Genshin Impact' => '/images/gensin.jpg',
-    'PUBG Mobile'    => '/images/pubg.webp',
-    'Valorant'       => '/images/valorant.png',
-    'Roblox'         => '/images/roblox.jpg',
-];
-
-$gameDeveloper = [
-    'Mobile Legends' => 'Moonton',
-    'Free Fire'      => 'Garena',
-    'Genshin Impact' => 'HoYoverse',
-    'PUBG Mobile'    => 'Tencent Games',
-    'Valorant'       => 'Riot Games',
-    'Roblox'         => 'Roblox Corporation',
-];
-
-$gameColors = [
-    'Mobile Legends' => 'linear-gradient(135deg,#1a3a5c,#0e2340)',
-    'Free Fire'      => 'linear-gradient(135deg,#3a1a0e,#1e0a00)',
-    'Genshin Impact' => 'linear-gradient(135deg,#1a2a3a,#0a1525)',
-    'PUBG Mobile'    => 'linear-gradient(135deg,#2a2a1a,#141408)',
-    'Valorant'       => 'linear-gradient(135deg,#3a1a1a,#200a0a)',
-    'Roblox'         => 'linear-gradient(135deg,#2a1a3a,#14082a)',
-];
-@endphp
-
 <div class="container-fluid px-0 mb-4">
     <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
         <div class="carousel-indicators">
@@ -74,7 +45,7 @@ $gameColors = [
                 ✕ Hapus Filter
             </a>
         </div>
-        @if($products->isEmpty())
+        @if($games->isEmpty())
         <div class="text-center py-5" style="color:#aaa;">
             <div style="font-size:3rem;">🔍</div>
             <p>Game "<strong style="color:#fff;">{{ request('search') }}</strong>" tidak ditemukan.</p>
@@ -93,17 +64,16 @@ $gameColors = [
         </p>
 
         <div class="row g-3">
-            @foreach($products as $game => $items)
-            @php
-                $firstProduct = $items->first();
-            @endphp
+            @foreach($games as $game)
+            @php $firstProduct = $game->products->first(); @endphp
+            @if($firstProduct)
             <div class="col-md-4 col-6">
                 <a href="{{ route('orders.create', $firstProduct) }}" class="text-decoration-none">
                     <div class="d-flex align-items-center gap-3 p-3 rounded-3 trending-card"
-                         style="background:{{ $gameColors[$game] ?? 'linear-gradient(135deg,#1e2a3a,#16213e)' }};
+                         style="background:{{ $game->color_gradient ?? 'linear-gradient(135deg,#1e2a3a,#16213e)' }};
                                 border:1px solid #2d3d50;transition:all .25s;cursor:pointer;">
-                        @if(isset($gameImages[$game]))
-                        <img src="{{ $gameImages[$game] }}" alt="{{ $game }}"
+                        @if($game->image)
+                        <img src="{{ $game->image }}" alt="{{ $game->name }}"
                              style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;
                                     box-shadow:0 4px 12px rgba(0,0,0,0.5);">
                         @else
@@ -112,13 +82,14 @@ $gameColors = [
                                     font-size:1.5rem;">💎</div>
                         @endif
                         <div class="flex-grow-1">
-                            <div class="fw-bold text-white" style="font-size:0.95rem;">{{ $game }}</div>
-                            <div style="color:#aaa;font-size:0.78rem;">{{ $gameDeveloper[$game] ?? ($items->count().' Paket') }}</div>
+                            <div class="fw-bold text-white" style="font-size:0.95rem;">{{ $game->name }}</div>
+                            <div style="color:#aaa;font-size:0.78rem;">{{ $game->developer ?? $game->products->count().' Paket' }}</div>
                         </div>
                         <div style="color:#ffd200;font-size:1.3rem;font-weight:700;">›</div>
                     </div>
                 </a>
             </div>
+            @endif
             @endforeach
         </div>
     </div>
@@ -132,16 +103,12 @@ $gameColors = [
     box-shadow: 0 8px 24px rgba(255,210,0,0.15);
 }
 #bannerCarousel .carousel-indicators [data-bs-target] {
-    width: 10px;
-    height: 10px;
+    width: 10px; height: 10px;
     border-radius: 50%;
     background-color: rgba(255,255,255,0.5);
-    border: none;
-    margin: 0 4px;
+    border: none; margin: 0 4px;
 }
-#bannerCarousel .carousel-indicators .active {
-    background-color: #ffd200;
-}
+#bannerCarousel .carousel-indicators .active { background-color: #ffd200; }
 </style>
 
 @endsection

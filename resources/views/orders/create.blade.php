@@ -26,14 +26,14 @@
             </div>
             <div class="p-4" style="background:#1a1a2e;">
                 <div class="row g-3">
-                    <div class="col-md-{{ $product->game == 'Mobile Legends' ? '6' : '12' }}">
+                    <div class="col-md-{{ $product->gameRelation?->has_server_id ? '6' : '12' }}">
                         <label class="form-label text-white fw-bold">ID Game</label>
                         <input type="text" id="game_id_input" class="form-control"
                                style="background:#0d1117;border:1px solid #2d2d4e;padding:12px;"
                                placeholder="Masukkan ID akun game kamu">
                         <small style="color:#aaa;">Contoh: 123456789</small>
                     </div>
-                    @if($product->game == 'Mobile Legends')
+                    @if($product->gameRelation?->has_server_id)
                     <div class="col-md-6">
                         <label class="form-label text-white fw-bold">Server ID <span style="color:#aaa;">(opsional)</span></label>
                         <input type="text" id="server_id_input" class="form-control"
@@ -53,15 +53,8 @@
             <div class="p-4" style="background:#1a1a2e;">
                 @php
                 $gameProducts = \App\Models\Product::where('game', $product->game)->where('is_active', true)->get();
-                $itemImages = [
-                    'Mobile Legends' => '/images/diamondml.png',
-                    'Free Fire'      => '/images/diamondff.jpg',
-                    'Genshin Impact' => '/images/crystal.jpg',
-                    'PUBG Mobile'    => '/images/ucpubg.jpg',
-                    'Valorant'       => '/images/vpvalo.jpg',
-                    'Roblox'         => '/images/robux.png',
-                ];
-                $itemImg = $itemImages[$product->game] ?? '/images/logo.png';
+                $gameModel = $product->gameRelation;
+                $itemImg = $gameModel?->item_image ?? '/images/logo.png';
                 @endphp
                 <div class="row g-3">
                     @foreach($gameProducts as $item)
@@ -298,17 +291,10 @@
             {{-- Ringkasan Order --}}
             <div class="rounded-3 p-4 mb-3" style="background:#1a1a2e;border:1px solid #2d2d4e;">
                 @php
-                $summaryImages = [
-                    'Mobile Legends' => '/images/ml.jpg',
-                    'Free Fire'      => '/images/ff.png',
-                    'Genshin Impact' => '/images/gensin.jpg',
-                    'PUBG Mobile'    => '/images/pubg.webp',
-                    'Valorant'       => '/images/valorant.png',
-                    'Roblox'         => '/images/roblox.jpg',
-                ];
+                $summaryImg = $product->gameRelation?->image ?? '/images/logo.png';
                 @endphp
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <img src="{{ $summaryImages[$product->game] ?? '/images/logo.png' }}"
+                    <img src="{{ $summaryImg }}"
                          style="width:55px;height:55px;border-radius:10px;object-fit:cover;">
                     <div>
                         <div class="fw-bold text-white">{{ $product->game }}</div>
@@ -411,7 +397,7 @@
                     <td style="padding:10px 16px;color:#fff;font-weight:600;" id="modal_game_id">-</td>
                 </tr>
                 
-                @if($product->game == 'Mobile Legends')
+                @if($product->gameRelation?->has_server_id)
                 <tr style="border-bottom:1px solid #2d2d4e;">
                     <td style="padding:10px 16px;color:#888;">Server</td>
                     <td style="padding:10px 16px;color:#fff;font-weight:600;" id="modal_server">-</td>
